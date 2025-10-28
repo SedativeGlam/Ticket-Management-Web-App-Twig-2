@@ -1,24 +1,229 @@
 {# This is the landing template, its extends the base template #}
-{% extends "base.twig" %}
+{% extends 'base.twig' %}
 
-{% block title %}{{ title }}{% endblock %}
+{% block title %}
+  {{ title }}
+{% endblock %}
 
 {% block styles %}
-    {{ parent() }}
-    <link rel="stylesheet" href="landing.css">
+  {{ parent() }}
 {% endblock %}
 
 {% block content %}
-    <main class="min-h-screen flex flex-col items-center justify-center">
-        <h1 class="text-4xl font-bold text-blue-700">Welcome to the uCodes Twig Starter Template</h1>
-        <p class="text-3xl text-gray-400">Edit the files to get started</p>
-        <p class="text-lg text-green-300">Read the Readme</p>
+  <article className="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark antialiased">
+    <section className="max-w-[1440px] mx-auto overflow-x-hidden">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="flex items-center p-4 justify-between">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-[#4F46e5] text-3xl">
+                confirmation_number
+              </span>
+              <h2 className="text-text-light dark:text-text-dark text-xl font-bold">
+                TicketSphere
+              </h2>
+            </div>
+            <div className="flex items-center bg-[#4F46E51A] rounded-full">
+              <a href="/login">
+                <button className="text-[#4F46E5] flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-5 bg-primary/10 text-sm font-bold leading-normal tracking-[0.015em] transition-colors hover:bg-[#463fcf1a]">
+                  <span className="truncate">Login</span>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section className="relative pt-24 pb-32 overflow-hidden bg-linear-to-br from-indigo-50 via-purple-50 to-blue-50 dark:from-indigo-900/30 dark:via-purple-900/30 dark:to-blue-900/30">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#4F46E51A] rounded-full blur-3xl"
+          data-alt="A large, soft, circular gradient blur effect for decoration."></div>
 
-    </main>
+        <div className="absolute w-30 h-30 bg-[#4F46E51A] rounded-full top-60 left-25"></div>
+        <div className="absolute w-25 h-25 bg-[#4F46E51A] rounded-full top-40 left-285"></div>
+        <div className="absolute w-10 h-10 bg-[#4F46E51A] rounded-full top-30 left-55"></div>
+
+        <div className="absolute -bottom-48 -right-48 w-96 h-96 bg-primary/5 rounded-full"
+          data-alt="A large decorative circle overlapping the hero section."></div>
+        <div className="relative z-10 px-4">
+          <div className="max-w-3xl mx-auto flex flex-col gap-6 text-center items-center justify-center pt-16">
+            <div className="flex flex-col gap-4">
+              <h1 className="text-text-light dark:text-text-dark text-4xl font-black leading-tight tracking-tighter md:text-6xl">
+                Discover & Book Amazing Events
+              </h1>
+              <h2 className="text-slate-600 dark:text-slate-400 text-lg font-normal leading-normal md:text-xl">
+                Buy tickets for concerts, sports, and shows — your next
+                unforgettable experience is one click away.
+              </h2>
+            </div>
+
+            <a href="/signup">
+              <div className="flex flex-wrap gap-4 justify-center  bg-[#4F46E5] rounded-full hover:scale-105 transition-transform">
+                <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-primary text-white text-base font-bold shadow-lg transition-transform hover:scale-105">
+                  <span className="truncate">Get Started Free</span>
+                </button>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div className="absolute -bottom-px left-0 right-0 w-full h-24 text-[#4F46E51A]"
+          data-alt="A smooth wave shape separating the hero from the content below.">
+          <svg className="w-full h-full fill-current"
+            preserveAspectRatio="none"
+            viewBox="0 0 1440 100">
+            <path d="M0,50 C400,100 1000,0 1440,50 L1440,100 L0,100 Z"></path>
+          </svg>
+        </div>
+      </section>
+      <section className="bg-background-light dark:bg-background-dark py-20 px-4">
+        <div className="max-w-5xl mx-auto flex flex-col gap-12">
+          <div className="flex flex-col gap-4 text-center">
+            <h1 className="text-text-light dark:text-text-dark tracking-tight text-3xl font-bold md:text-4xl">
+              Everything You Need to Manage Tickets Efficiently
+            </h1>
+            <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
+              From creation to resolution — our system helps you track,
+              prioritize, and resolve tickets faster and smarter.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card-dark p-6 shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+              <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary">
+                <span className="material-symbols-outlined text-3xl text-[#4F46E5] bg-[#4F46E51A] p-2 rounded-lg">
+                  add_task
+                </span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <h2 className="text-text-light dark:text-text-dark text-lg font-bold">
+                  Quick Ticket Creation
+                </h2>
+                <p className="text-slate-600 dark:text-slate-400 text-base">
+                  Easily create new tickets with all essential details like
+                  title, description, priority, and status — all in one simple
+                  form.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card-dark p-6 shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+              <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary">
+                <span className="material-symbols-outlined text-3xl text-[#4F46E5] bg-[#4F46E51A] p-2 rounded-lg">
+                  tune
+                </span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <h2 className="text-text-light dark:text-text-dark text-lg font-bold">
+                  Smart Ticket Management
+                </h2>
+                <p className="text-slate-600 dark:text-slate-400 text-base">
+                  Filter, sort, and update tickets seamlessly. Assign tasks to
+                  the right team members and track progress in real time.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card-dark p-6 shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+              <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary">
+                <span className="material-symbols-outlined text-3xl text-[#4F46E5] bg-[#4F46E51A] p-2 rounded-lg">
+                  insights
+                </span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <h2 className="text-text-light dark:text-text-dark text-lg font-bold">
+                  Ticket Insights & Analytics
+                </h2>
+                <p className="text-slate-600 dark:text-slate-400 text-base">
+                  Get visual reports on ticket trends, resolution times, and
+                  workload distribution to improve efficiency and performance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer className="bg-slate-100 dark:bg-gray-900/50">
+        <div className="max-w-5xl mx-auto px-5 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-center md:text-left">
+            <div className="col-span-1 md:col-span-1 flex flex-col gap-2">
+              <div className="flex items-center gap-2 justify-center md:justify-start">
+                <span className="material-symbols-outlined text-[#4F46e5] text-2xl">
+                  confirmation_number
+                </span>
+                <h2 className="text-text-light dark:text-text-dark text-lg font-bold">
+                  TicketSphere
+                </h2>
+              </div>
+              <p className="text-slate-600 dark:text-slate-400 text-sm">
+                Stop dreaming, start seeing.
+              </p>
+            </div>
+            <div className="col-span-1">
+              <h3 className="font-bold text-text-light dark:text-text-dark mb-4">
+                Product
+              </h3>
+              <ul className="space-y-3">
+                <li>
+                  <a className="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                    href="#">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a className="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                    href="#">
+                    Pricing
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="col-span-1">
+              <h3 className="font-bold text-text-light dark:text-text-dark mb-4">
+                Company
+              </h3>
+              <ul className="space-y-3">
+                <li>
+                  <a className="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                    href="#">
+                    About Us
+                  </a>
+                </li>
+                <li>
+                  <a className="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                    href="#">
+                    Careers
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="col-span-1">
+              <h3 className="font-bold text-text-light dark:text-text-dark mb-4">
+                Legal
+              </h3>
+              <ul className="space-y-3">
+                <li>
+                  <a className="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                    href="#">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a className="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                    href="#">
+                    Terms of Service
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <TicketSphereFooter />
+        </div>
+      </footer>
+    </section>
+  </article>
 {% endblock %}
 
 {% block scripts %}
-    {{parent()}}
-        {# Import or write javascript directly inhere #}
-        {# <script src="script.js"></script> #}
+  {{ parent() }}
+  {# Import or write javascript directly inhere #}
+  {# <script src="script.js"></script> #}
 {% endblock %}
